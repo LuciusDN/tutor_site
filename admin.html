@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Панель администрации — Tutor-Teacher</title>
+    <meta name="description" content="Закрытая панель администрации Tutor-Teacher: заявки на обучение, отзывы с сайта и сообщения поддержки.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg site-navbar">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-badge">&pi;</span>
+                    <span class="brand-text">Tutor-Teacher<small>панель администрации</small></span>
+                </a>
+                <div class="collapse navbar-collapse show">
+                    <ul class="navbar-nav ml-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">На сайт</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="page-head">
+            <div class="container">
+                <h1>Панель администрации</h1>
+                <p class="page-lead">Закрытая зона Tutor-Teacher. Доступ только для администрации: здесь видны заявки на обучение, отзывы с сайта и сообщения поддержки.</p>
+            </div>
+        </section>
+
+        <!-- Форма входа -->
+        <section class="section" id="adminLoginBox">
+            <div class="container">
+                <div class="card admin-login-card">
+                    <div class="card-body">
+                        <div class="section-intro mb-2">
+                            <p class="eyebrow">Вход</p>
+                            <h2 class="h4">Войти в панель</h2>
+                        </div>
+                        <form id="adminLoginForm" novalidate>
+                            <div class="form-group">
+                                <label for="admLogin">Логин</label>
+                                <input type="text" class="form-control" id="admLogin" name="login" autocomplete="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admPass">Пароль</label>
+                                <input type="password" class="form-control" id="admPass" name="pass" autocomplete="current-password" required>
+                            </div>
+                            <div id="adminError" class="alert alert-danger py-2 d-none" role="alert">
+                                Неверный логин или пароль. Проверьте данные и попробуйте снова.
+                            </div>
+                            <button type="submit" class="btn btn-accent btn-block">Войти</button>
+                        </form>
+                        <p class="small text-muted mt-3 mb-0">Забыли пароль? Обратитесь к администратору системы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контент после входа -->
+        <div id="adminContent" class="d-none">
+            <section class="section">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-num" id="cntLeads">0</div>
+                                <div class="stat-cap">заявок на обучение</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-num" id="cntReviews">0</div>
+                                <div class="stat-cap">отзывов с сайта</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-num" id="cntMessages">0</div>
+                                <div class="stat-cap">сообщений поддержки</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="button" class="btn btn-outline-accent mr-2 mb-2" id="adminLogout">Выйти</button>
+                        <button type="button" class="btn btn-outline-secondary mb-2" id="renderReviewsAdmin">Обновить данные</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section pt-0">
+                <div class="container">
+                    <div class="section-intro">
+                        <p class="eyebrow">Заявки</p>
+                        <h2>Заявки на обучение</h2>
+                        <p class="small text-muted mb-3">Данные сохраняются в браузере администратора (localStorage). Здесь их можно посмотреть, скачать в CSV или очистить.</p>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm" id="leadsTable">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th scope="col">Дата</th><th scope="col">Родитель</th><th scope="col">Телефон</th>
+                                    <th scope="col">Email</th><th scope="col">Ребёнок</th><th scope="col">Класс</th>
+                                    <th scope="col">Направление</th><th scope="col">Вид занятия</th><th scope="col">Комментарий</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminLeadsBody"></tbody>
+                        </table>
+                    </div>
+                    <button type="button" class="btn btn-outline-accent mr-2 mb-2" id="exportLeadsCsv"><i class="fa fa-download"></i> Скачать заявки (CSV)</button>
+                    <button type="button" class="btn btn-outline-danger mb-2" id="clearLeads"><i class="fa fa-trash"></i> Очистить заявки</button>
+                </div>
+            </section>
+
+            <section class="section pt-0">
+                <div class="container">
+                    <div class="section-intro">
+                        <p class="eyebrow">Отзывы</p>
+                        <h2>Отзывы с сайта</h2>
+                        <p class="small text-muted mb-3">Новые отзывы посетители оставляют на главной странице. Здесь их можно просмотреть и удалить.</p>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm">
+                            <thead class="thead-light">
+                                <tr><th scope="col">Дата</th><th scope="col">Имя</th><th scope="col">Направление</th><th scope="col">Отзыв</th><th scope="col"></th></tr>
+                            </thead>
+                            <tbody id="adminReviewsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section pt-0">
+                <div class="container">
+                    <div class="section-intro">
+                        <p class="eyebrow">Поддержка</p>
+                        <h2>Сообщения поддержки</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm">
+                            <thead class="thead-light">
+                                <tr><th scope="col">Дата</th><th scope="col">Имя</th><th scope="col">Контакт</th><th scope="col">Сообщение</th><th scope="col">Страница</th></tr>
+                            </thead>
+                            <tbody id="adminMessagesBody"></tbody>
+                        </table>
+                    </div>
+                    <button type="button" class="btn btn-outline-accent mr-2 mb-2" id="exportMessagesCsv"><i class="fa fa-download"></i> Скачать сообщения (CSV)</button>
+                    <button type="button" class="btn btn-outline-danger mb-2" id="clearMessages"><i class="fa fa-trash"></i> Очистить сообщения</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-cols">
+                <div class="footer-brand">Tutor-Teacher</div>
+                <div class="footer-sub">репетиторский центр по математике, Нижний Новгород</div>
+            </div>
+            <div class="footer-copy">&copy; 2026 Tutor-Teacher. Репетиторский центр по математике в Нижнем Новгороде.</div>
+        </div>
+    </footer>
+    <script src="vendor/jquery-3.6.0.min.js"></script>
+    <script src="vendor/bootstrap.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
